@@ -1,5 +1,5 @@
-# Sumber: Modul Praktikum P1, Langkah 1 (verbatim)
-import hashlib, json, random, time
+# Sumber: Modul Praktikum P1 Langkah 1 + P2 Langkah 1 (endpoint health)
+import hashlib, json, os, random, time
 from datetime import datetime, timezone
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.gzip import GZipMiddleware
@@ -31,3 +31,15 @@ def flaky():
         return Response(status_code=503)
     time.sleep(random.uniform(0.05, 0.4))
     return {"ok": True, "ts": datetime.now(timezone.utc).isoformat()}
+
+# --- Praktik 2, Langkah 1 ---
+DATABASE_URL = os.environ.get("DATABASE_URL", "")
+
+@app.get("/health/live")
+def live():
+    return {"status": "alive"}            # tidak memeriksa dependensi
+
+@app.get("/health/ready")
+def ready():
+    # versi awal; di Praktik 3 diganti dengan pemeriksaan koneksi database
+    return {"status": "ready", "db_configured": bool(DATABASE_URL)}
