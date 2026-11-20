@@ -1,0 +1,217 @@
+== 11:04:45
+NAME                             READY   STATUS              RESTARTS   AGE
+musiwatch-api-69676c774c-8nmzc   0/1     ContainerCreating   0          0s
+musiwatch-api-cc665b79d-24wk6    1/1     Running             0          9m44s
+musiwatch-api-cc665b79d-47pf2    1/1     Running             0          9m44s
+musiwatch-api-cc665b79d-jmdvp    1/1     Running             0          9m44s
+Name:             musiwatch-api-69676c774c-8nmzc
+    State:          Waiting
+      Reason:       ContainerCreating
+    Restart Count:  0
+Name:             musiwatch-api-cc665b79d-24wk6
+    State:          Running
+    Restart Count:  0
+Name:             musiwatch-api-cc665b79d-47pf2
+    State:          Running
+    Restart Count:  0
+Name:             musiwatch-api-cc665b79d-jmdvp
+    State:          Running
+    Restart Count:  0
+== 11:04:56
+NAME                             READY   STATUS        RESTARTS   AGE
+musiwatch-api-69676c774c-8nmzc   1/1     Running       0          11s
+musiwatch-api-69676c774c-zxltm   0/1     Running       0          9s
+musiwatch-api-cc665b79d-24wk6    1/1     Terminating   0          9m55s
+musiwatch-api-cc665b79d-47pf2    1/1     Running       0          9m55s
+musiwatch-api-cc665b79d-jmdvp    1/1     Running       0          9m55s
+Name:             musiwatch-api-69676c774c-8nmzc
+    State:          Running
+    Restart Count:  0
+Name:             musiwatch-api-69676c774c-zxltm
+    State:          Running
+    Restart Count:  0
+Name:                      musiwatch-api-cc665b79d-24wk6
+    State:          Running
+    Restart Count:  0
+Name:             musiwatch-api-cc665b79d-47pf2
+    State:          Running
+    Restart Count:  0
+Name:             musiwatch-api-cc665b79d-jmdvp
+    State:          Running
+    Restart Count:  0
+== 11:05:06
+NAME                             READY   STATUS        RESTARTS   AGE
+musiwatch-api-69676c774c-8k4hg   0/1     Running       0          8s
+musiwatch-api-69676c774c-8nmzc   1/1     Running       0          21s
+musiwatch-api-69676c774c-zxltm   1/1     Running       0          19s
+musiwatch-api-cc665b79d-24wk6    1/1     Terminating   0          10m
+musiwatch-api-cc665b79d-47pf2    1/1     Running       0          10m
+musiwatch-api-cc665b79d-jmdvp    1/1     Terminating   0          10m
+Name:             musiwatch-api-69676c774c-8k4hg
+    State:          Running
+    Restart Count:  0
+Name:             musiwatch-api-69676c774c-8nmzc
+    State:          Running
+    Restart Count:  0
+Name:             musiwatch-api-69676c774c-zxltm
+    State:          Running
+    Restart Count:  0
+Name:                      musiwatch-api-cc665b79d-24wk6
+    State:          Running
+    Restart Count:  0
+Name:             musiwatch-api-cc665b79d-47pf2
+    State:          Running
+    Restart Count:  0
+Name:                      musiwatch-api-cc665b79d-jmdvp
+    State:          Running
+    Restart Count:  0
+== 11:05:16
+NAME                             READY   STATUS        RESTARTS   AGE
+musiwatch-api-69676c774c-8k4hg   1/1     Running       0          18s
+musiwatch-api-69676c774c-8nmzc   1/1     Running       0          31s
+musiwatch-api-69676c774c-zxltm   1/1     Running       0          29s
+musiwatch-api-cc665b79d-24wk6    1/1     Terminating   0          10m
+musiwatch-api-cc665b79d-47pf2    1/1     Terminating   0          10m
+musiwatch-api-cc665b79d-jmdvp    1/1     Terminating   0          10m
+Name:             musiwatch-api-69676c774c-8k4hg
+    State:          Running
+    Restart Count:  0
+Name:             musiwatch-api-69676c774c-8nmzc
+    State:          Running
+    Restart Count:  0
+Name:             musiwatch-api-69676c774c-zxltm
+    State:          Running
+    Restart Count:  0
+Name:                      musiwatch-api-cc665b79d-24wk6
+    State:          Running
+    Restart Count:  0
+Name:                      musiwatch-api-cc665b79d-47pf2
+    State:          Running
+    Restart Count:  0
+Name:                      musiwatch-api-cc665b79d-jmdvp
+    State:          Running
+    Restart Count:  0
+== 11:05:27
+NAME                             READY   STATUS        RESTARTS   AGE
+musiwatch-api-69676c774c-8k4hg   1/1     Running       0          29s
+musiwatch-api-69676c774c-8nmzc   1/1     Running       0          42s
+musiwatch-api-69676c774c-zxltm   1/1     Running       0          40s
+musiwatch-api-cc665b79d-47pf2    1/1     Terminating   0          10m
+musiwatch-api-cc665b79d-jmdvp    1/1     Terminating   0          10m
+Name:             musiwatch-api-69676c774c-8k4hg
+    State:          Running
+    Restart Count:  0
+Name:             musiwatch-api-69676c774c-8nmzc
+    State:          Running
+    Restart Count:  0
+Name:             musiwatch-api-69676c774c-zxltm
+    State:          Running
+    Restart Count:  0
+Name:                      musiwatch-api-cc665b79d-47pf2
+    State:          Running
+    Restart Count:  0
+Name:                      musiwatch-api-cc665b79d-jmdvp
+    State:          Running
+    Restart Count:  0
+== 11:05:37
+NAME                             READY   STATUS        RESTARTS   AGE
+musiwatch-api-69676c774c-8k4hg   1/1     Running       0          39s
+musiwatch-api-69676c774c-8nmzc   1/1     Running       0          52s
+musiwatch-api-69676c774c-zxltm   1/1     Running       0          50s
+musiwatch-api-cc665b79d-47pf2    1/1     Terminating   0          10m
+Name:             musiwatch-api-69676c774c-8k4hg
+    State:          Running
+    Restart Count:  0
+Name:             musiwatch-api-69676c774c-8nmzc
+    State:          Running
+    Restart Count:  0
+Name:             musiwatch-api-69676c774c-zxltm
+    State:          Running
+    Restart Count:  0
+Name:                      musiwatch-api-cc665b79d-47pf2
+    State:          Running
+    Restart Count:  0
+== 11:05:47
+NAME                             READY   STATUS    RESTARTS   AGE
+musiwatch-api-69676c774c-8k4hg   1/1     Running   0          49s
+musiwatch-api-69676c774c-8nmzc   1/1     Running   0          62s
+musiwatch-api-69676c774c-zxltm   1/1     Running   0          60s
+Name:             musiwatch-api-69676c774c-8k4hg
+    State:          Running
+    Restart Count:  0
+Name:             musiwatch-api-69676c774c-8nmzc
+    State:          Running
+    Restart Count:  0
+Name:             musiwatch-api-69676c774c-zxltm
+    State:          Running
+    Restart Count:  0
+== 11:05:57
+NAME                             READY   STATUS    RESTARTS   AGE
+musiwatch-api-69676c774c-8k4hg   1/1     Running   0          59s
+musiwatch-api-69676c774c-8nmzc   1/1     Running   0          72s
+musiwatch-api-69676c774c-zxltm   1/1     Running   0          70s
+Name:             musiwatch-api-69676c774c-8k4hg
+    State:          Running
+    Restart Count:  0
+Name:             musiwatch-api-69676c774c-8nmzc
+    State:          Running
+    Restart Count:  0
+Name:             musiwatch-api-69676c774c-zxltm
+    State:          Running
+    Restart Count:  0
+== 11:06:08
+NAME                             READY   STATUS    RESTARTS   AGE
+musiwatch-api-69676c774c-8k4hg   1/1     Running   0          70s
+musiwatch-api-69676c774c-8nmzc   1/1     Running   0          83s
+musiwatch-api-69676c774c-zxltm   1/1     Running   0          81s
+Name:             musiwatch-api-69676c774c-8k4hg
+    State:          Running
+    Restart Count:  0
+Name:             musiwatch-api-69676c774c-8nmzc
+    State:          Running
+    Restart Count:  0
+Name:             musiwatch-api-69676c774c-zxltm
+    State:          Running
+    Restart Count:  0
+== 11:06:18
+NAME                             READY   STATUS    RESTARTS   AGE
+musiwatch-api-69676c774c-8k4hg   1/1     Running   0          80s
+musiwatch-api-69676c774c-8nmzc   1/1     Running   0          93s
+musiwatch-api-69676c774c-zxltm   1/1     Running   0          91s
+Name:             musiwatch-api-69676c774c-8k4hg
+    State:          Running
+    Restart Count:  0
+Name:             musiwatch-api-69676c774c-8nmzc
+    State:          Running
+    Restart Count:  0
+Name:             musiwatch-api-69676c774c-zxltm
+    State:          Running
+    Restart Count:  0
+== 11:06:28
+NAME                             READY   STATUS    RESTARTS   AGE
+musiwatch-api-69676c774c-8k4hg   1/1     Running   0          90s
+musiwatch-api-69676c774c-8nmzc   1/1     Running   0          103s
+musiwatch-api-69676c774c-zxltm   1/1     Running   0          101s
+Name:             musiwatch-api-69676c774c-8k4hg
+    State:          Running
+    Restart Count:  0
+Name:             musiwatch-api-69676c774c-8nmzc
+    State:          Running
+    Restart Count:  0
+Name:             musiwatch-api-69676c774c-zxltm
+    State:          Running
+    Restart Count:  0
+== 11:06:38
+NAME                             READY   STATUS    RESTARTS   AGE
+musiwatch-api-69676c774c-8k4hg   1/1     Running   0          100s
+musiwatch-api-69676c774c-8nmzc   1/1     Running   0          113s
+musiwatch-api-69676c774c-zxltm   1/1     Running   0          111s
+Name:             musiwatch-api-69676c774c-8k4hg
+    State:          Running
+    Restart Count:  0
+Name:             musiwatch-api-69676c774c-8nmzc
+    State:          Running
+    Restart Count:  0
+Name:             musiwatch-api-69676c774c-zxltm
+    State:          Running
+    Restart Count:  0
