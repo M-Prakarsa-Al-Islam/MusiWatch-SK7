@@ -1,4 +1,3 @@
-
 package id.unsri.musiwatch
 
 import android.os.Bundle
@@ -11,19 +10,118 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import id.unsri.musiwatch.auth.AuthApi
+import id.unsri.musiwatch.auth.InvalidCredentialsException
+import id.unsri.musiwatch.auth.Session
+import id.unsri.musiwatch.auth.TokenStore
 import id.unsri.musiwatch.data.AppDb
 import id.unsri.musiwatch.data.MeasurementEntity
+import id.unsri.musiwatch.net.BASE_URL
+import id.unsri.musiwatch.net.buildClient
 import id.unsri.musiwatch.sync.requestSyncNow
 import id.unsri.musiwatch.sync.schedulePeriodicSync
+import java.io.IOException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Session.init(TokenStore(this))
 
         setContent {
-            MusiWatchScreen()
+            MusiWatchApp()
+        }
+    }
+}
+
+@Composable
+fun MusiWatchApp() {
+    val loggedIn by Session.loggedIn.collectAsState()
+    if (loggedIn) MusiWatchScreen() else LoginScreen()
+}
+
+@Composable
+fun LoginScreen() {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+
+    var username by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
+    var error by remember { mutableStateOf("") }
+    var busy by remember { mutableStateOf(false) }
+
+    Scaffold { padding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .padding(16.dp)
+        ) {
+            Text(
+                text = "MusiWatch - Login",
+                style = MaterialTheme.typography.titleLarge
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            OutlinedTextField(
+                value = username,
+                onValueChange = { username = it },
+                label = { Text("Username") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            OutlinedTextField(
+                value = password,
+                onValueChange = { password = it },
+                label = { Text("Kata sandi") },
+                singleLine = true,
+                visualTransformation = PasswordVisualTransformation(),
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Button(
+                enabled = !busy && username.isNotBlank() && password.isNotBlank(),
+                onClick = {
+                    scope.launch {
+                        busy = true
+                        error = ""
+                        try {
+                            withContext(Dispatchers.IO) {
+                                val token = AuthApi(
+                                    buildClient(context, withRetry = false),
+                                    BASE_URL
+                                ).login(username.trim(), password)
+                                TokenStore(context).save(token)
+                            }
+                            password = ""
+                            Session.set(true)
+                            requestSyncNow(context)
+                        } catch (e: InvalidCredentialsException) {
+                            error = "Username atau kata sandi salah."
+                        } catch (e: IOException) {
+                            error = "Tidak dapat terhubung ke server " +
+                                "(cek jaringan atau sertifikat)."
+                        } finally {
+                            busy = false
+                        }
+                    }
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(if (busy) "Memproses..." else "Masuk")
+            }
+
+            if (error.isNotEmpty()) {
+                Text(text = error, color = MaterialTheme.colorScheme.error)
+            }
         }
     }
 }
@@ -57,7 +155,7 @@ fun MusiWatchScreen() {
                 .padding(16.dp)
         ) {
             Text(
-                text = "MusiWatch - P3 Offline Sync",
+                text = "MusiWatch - P4a Secure Sync",
                 style = MaterialTheme.typography.titleLarge
             )
 
@@ -70,6 +168,7 @@ fun MusiWatchScreen() {
                 modifier = Modifier.fillMaxWidth()
             )
 
+            // Server mengisi officer dari token (klaim sub); isian ini diabaikan server.
             OutlinedTextField(
                 value = officerId,
                 onValueChange = { officerId = it },
@@ -139,6 +238,16 @@ fun MusiWatchScreen() {
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text("Sinkronkan Sekarang")
+            }
+
+            OutlinedButton(
+                onClick = {
+                    TokenStore(context).clear()
+                    Session.set(false)
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Keluar")
             }
 
             Text(text = message)

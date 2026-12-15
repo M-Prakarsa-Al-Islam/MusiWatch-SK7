@@ -1,0 +1,58 @@
+{
+    "changes": [
+        {
+            "id": "3f1353ec-cf52-43f4-8330-aad18a7e3d31",
+            "station_id": "S-001",
+            "officer_id": "u-118",
+            "ph": 7.4,
+            "turbidity_ntu": null,
+            "temp_c": null,
+            "note": null,
+            "measured_at": "2026-11-10T08:00:00+00:00",
+            "version": 3,
+            "deleted": true,
+            "change_seq": 3
+        },
+        {
+            "id": "bc5e8267-8a0c-4b80-85e7-2e6bb21c5446",
+            "station_id": "S-001",
+            "officer_id": "u-ib-1",
+            "ph": 7.4,
+            "turbidity_ntu": null,
+            "temp_c": null,
+            "note": null,
+            "measured_at": "2026-11-10T08:00:00+00:00",
+            "version": 3,
+            "deleted": true,
+            "change_seq": 6
+        },
+        {
+            "id": "016d4929-c1e1-4ad3-9572-41913b2021d0",
+            "station_id": "S-001",
+            "officer_id": "u-ib-1",
+            "ph": 7.2,
+            "turbidity_ntu": null,
+            "temp_c": null,
+            "note": null,
+            "measured_at": "2026-12-14T12:21:35.897000+00:00",
+            "version": 1,
+            "deleted": false,
+            "change_seq": 7
+        },
+        {
+            "id": "9c491aef-9a0d-44d0-9f3d-d23885a6e5d9",
+            "station_id": "S-001",
+            "officer_id": "u-ib-1",
+            "ph": 7.2,
+            "turbidity_ntu": null,
+            "temp_c": null,
+            "note": null,
+            "measured_at": "2026-12-14T12:21:38.437000+00:00",
+            "version": 1,
+            "deleted": false,
+            "change_seq": 8
+        }
+    ],
+    "next_cursor": 8,
+    "has_more": false
+}

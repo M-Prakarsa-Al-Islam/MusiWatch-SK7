@@ -1,6 +1,7 @@
 services:
   db:
     image: postgres:16-alpine
+    restart: unless-stopped
     environment:
       POSTGRES_DB: musiwatch
       POSTGRES_USER: musiwatch
@@ -17,12 +18,17 @@ services:
 
   api:
     image: musiwatch/api:0.2.0
+    restart: unless-stopped
     build:
       context: ../api
     environment:
       DATABASE_URL: postgresql://musiwatch:${DB_PASSWORD}@db:5432/musiwatch
-    ports:
-      - "8000:8000"
+      JWT_PRIVATE_KEY_FILE: /run/secrets/jwt/jwt_private.pem
+      JWT_PUBLIC_KEY_FILE: /run/secrets/jwt/jwt_public.pem
+    expose:
+      - "8000"
+    volumes:
+      - ./secrets:/run/secrets/jwt:ro
     depends_on:
       db:
         condition: service_healthy
@@ -31,6 +37,17 @@ services:
         limits:
           cpus: "0.5"
           memory: 256M
+
+  caddy:
+    image: caddy:2.8-alpine
+    restart: unless-stopped
+    ports:
+      - "8443:8443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./certs:/certs:ro
+    depends_on:
+      - api
 
 volumes:
   dbdata:

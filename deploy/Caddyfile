@@ -1,0 +1,6 @@
+:8443 {
+    tls /certs/api.pem /certs/api-key.pem
+    @metrics path /metrics
+    respond @metrics 404
+    reverse_proxy api:8000
+}

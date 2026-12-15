@@ -1,6 +1,7 @@
 
 package id.unsri.musiwatch.sync
 
+import id.unsri.musiwatch.auth.UnauthorizedException
 import id.unsri.musiwatch.data.MeasurementEntity
 import java.time.Instant
 import java.time.OffsetDateTime
@@ -86,6 +87,7 @@ class SyncApi(private val client: OkHttpClient, private val baseUrl: String) {
             .build()
 
         client.newCall(req).execute().use { r ->
+            if (r.code == 401) throw UnauthorizedException()
             if (!r.isSuccessful) throw IOException("push gagal: ${r.code}")
             return json.decodeFromString(r.body!!.string())
         }
@@ -95,6 +97,7 @@ class SyncApi(private val client: OkHttpClient, private val baseUrl: String) {
         client.newCall(
             Request.Builder().url("$baseUrl/v1/sync/pull?since=$since").build()
         ).execute().use { r ->
+            if (r.code == 401) throw UnauthorizedException()
             if (!r.isSuccessful) throw IOException("pull gagal: ${r.code}")
             return json.decodeFromString(r.body!!.string())
         }

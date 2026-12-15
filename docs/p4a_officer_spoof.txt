@@ -1,0 +1,4 @@
+kirim officer_id palsu u-adm-1:
+{"results":[{"id":"e3df40f4-1abc-46a1-a2ce-1d0569ae1157","status":"created","version":1}]}
+hasil di server:
+e3df40f4-1abc-46a1-a2ce-1d0569ae1157 u-ib-1

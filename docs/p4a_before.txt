@@ -1,0 +1,125 @@
+Unable to find image 'python:3.12-slim' locally
+3.12-slim: Pulling from library/python
+40748add9f4f: Already exists
+30cf67d7101c: Already exists
+e3e428093f5e: Already exists
+286d8c291daa: Already exists
+Digest: sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+Status: Downloaded newer image for python:3.12-slim
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='pypi.org', port=443): Read timed out. (read timeout=15)")': /simple/psycopg-pool/
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+FFFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+_____________________________ test_tanpa_token_401 _____________________________
+
+client = <starlette.testclient.TestClient object at 0x7f4965b59550>
+
+    def test_tanpa_token_401(client):
+>       assert client.get("/v1/stations/S-001/measurements").status_code == 401
+E       AssertionError: assert 404 == 401
+E        +  where 404 = <Response [404 Not Found]>.status_code
+E        +    where <Response [404 Not Found]> = get('/v1/stations/S-001/measurements')
+E        +      where get = <starlette.testclient.TestClient object at 0x7f4965b59550>.get
+
+tests/test_security.py:11: AssertionError
+____________________________ test_wilayah_lain_403 _____________________________
+
+client = <starlette.testclient.TestClient object at 0x7f4965b59550>
+token_ilir_barat = 'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1LXRlc3QiLCJyb2xlIjoicGV0dWdhcyIsInJlZ2lvbiI6ImlsaXItYmFyYXQiLCJpc3Mi...CZ1_iFnO3zNrbFEyW_WxL2vW-hqtI0Irg32_EYa-H_mM5VRb6LLpB3Mib0xq0vyK1mc-eCUlE4EJPyD4W35wur_KWHevPcbJBvOyIQVpyTeGqh8eSuuPcw'
+
+    def test_wilayah_lain_403(client, token_ilir_barat):  # S-002 milik seberang-ulu
+        r = client.get("/v1/stations/S-002/measurements",
+                       headers={"Authorization": f"Bearer {token_ilir_barat}"})
+>       assert r.status_code == 403
+E       assert 404 == 403
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/test_security.py:17: AssertionError
+___________________________ test_wilayah_sendiri_200 ___________________________
+
+client = <starlette.testclient.TestClient object at 0x7f4965b59550>
+token_ilir_barat = 'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1LXRlc3QiLCJyb2xlIjoicGV0dWdhcyIsInJlZ2lvbiI6ImlsaXItYmFyYXQiLCJpc3Mi...xbNoWR_X_GLbWu6DXj2Q1o30HUgv5TQtXoOmCWK3qj0P4Mos_BMiuKqlyD0MK0JFms0qN1u6tgan5-4EemA80xbNkHBUez-h8uFNC7z4LsGEowt-eRLtUw'
+
+    def test_wilayah_sendiri_200(client, token_ilir_barat):
+        r = client.get("/v1/stations/S-001/measurements",
+                       headers={"Authorization": f"Bearer {token_ilir_barat}"})
+>       assert r.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/test_security.py:23: AssertionError
+____________________________ test_alg_none_ditolak _____________________________
+
+client = <starlette.testclient.TestClient object at 0x7f4965b59550>
+
+    def test_alg_none_ditolak(client):
+        forged = b64({"alg": "none", "typ": "JWT"}) + "." + b64({"sub": "x", "role": "admin"}) + "."
+>       assert client.get("/v1/stations",
+                          headers={"Authorization": f"Bearer {forged}"}).status_code == 401
+E       AssertionError: assert 200 == 401
+E        +  where 200 = <Response [200 OK]>.status_code
+E        +    where <Response [200 OK]> = get('/v1/stations', headers={'Authorization': 'Bearer eyJhbGciOiAibm9uZSIsICJ0eXAiOiAiSldUIn0.eyJzdWIiOiAieCIsICJyb2xlIjogImFkbWluIn0.'})
+E        +      where get = <starlette.testclient.TestClient object at 0x7f4965b59550>.get
+
+tests/test_security.py:28: AssertionError
+__________________________ test_audiens_salah_ditolak __________________________
+
+client = <starlette.testclient.TestClient object at 0x7f4965b59550>
+token_audiens_lain = 'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1LXRlc3QiLCJyb2xlIjoicGV0dWdhcyIsInJlZ2lvbiI6ImlsaXItYmFyYXQiLCJpc3Mi...DmYVBu1JiinCqcOkBLh6ipfKZDiW-Rb8iELD_aMofATZXOGc1_GjEI54NHLH1u2E5cU_rgHF98jyfgOdqZAxb4Rb1ceiaQGo64S1js_o8mFkPp5hJnGwSg'
+
+    def test_audiens_salah_ditolak(client, token_audiens_lain):
+>       assert client.get("/v1/stations",
+                          headers={"Authorization": f"Bearer {token_audiens_lain}"}).status_code == 401
+E       AssertionError: assert 200 == 401
+E        +  where 200 = <Response [200 OK]>.status_code
+E        +    where <Response [200 OK]> = get('/v1/stations', headers={'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1LXRlc3QiLCJyb2xlIjoicGV0dWdhcyIsInJlZ2lvbiI...mYVBu1JiinCqcOkBLh6ipfKZDiW-Rb8iELD_aMofATZXOGc1_GjEI54NHLH1u2E5cU_rgHF98jyfgOdqZAxb4Rb1ceiaQGo64S1js_o8mFkPp5hJnGwSg'})
+E        +      where get = <starlette.testclient.TestClient object at 0x7f4965b59550>.get
+
+tests/test_security.py:33: AssertionError
+________________________ test_token_kedaluwarsa_ditolak ________________________
+
+client = <starlette.testclient.TestClient object at 0x7f4965b59550>
+token_kedaluwarsa = 'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1LXRlc3QiLCJyb2xlIjoicGV0dWdhcyIsInJlZ2lvbiI6ImlsaXItYmFyYXQiLCJpc3Mi...RrR-FENGkMSz7m53dlMXrt7FJc0lsgPiJmH9I8da2esOh-BBH_0gin1j4WyCTj6AGYjhrnPiudQF8873Y_d-Woh8va7t2y-K8fM8f6UbP1HoHWXrCMrdRQ'
+
+    def test_token_kedaluwarsa_ditolak(client, token_kedaluwarsa):
+>       assert client.get("/v1/stations",
+                          headers={"Authorization": f"Bearer {token_kedaluwarsa}"}).status_code == 401
+E       AssertionError: assert 200 == 401
+E        +  where 200 = <Response [200 OK]>.status_code
+E        +    where <Response [200 OK]> = get('/v1/stations', headers={'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1LXRlc3QiLCJyb2xlIjoicGV0dWdhcyIsInJlZ2lvbiI...rR-FENGkMSz7m53dlMXrt7FJc0lsgPiJmH9I8da2esOh-BBH_0gin1j4WyCTj6AGYjhrnPiudQF8873Y_d-Woh8va7t2y-K8fM8f6UbP1HoHWXrCMrdRQ'})
+E        +      where get = <starlette.testclient.TestClient object at 0x7f4965b59550>.get
+
+tests/test_security.py:38: AssertionError
+________________________ test_push_wilayah_lain_ditolak ________________________
+
+client = <starlette.testclient.TestClient object at 0x7f4965b59550>
+token_ilir_barat = 'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1LXRlc3QiLCJyb2xlIjoicGV0dWdhcyIsInJlZ2lvbiI6ImlsaXItYmFyYXQiLCJpc3Mi...ZMx1Jui4gb8eGIFbFvtu7O3QPFiKS1V3PL5qmKFdpmExrMofMSfO1wHAvr-NlwODCquKGq8IR1_u1atUOphdyQHh6Owgf_ueK_st8aJiWduOLTwz8ky2Gw'
+
+    def test_push_wilayah_lain_ditolak(client, token_ilir_barat):
+        body = {"changes": [{"id": str(uuid.uuid4()), "station_id": "S-002", "ph": 7.0,
+                             "measured_at": "2026-11-10T08:00:00Z"}]}
+        r = client.post("/v1/sync/push", json=body,
+                        headers={"Authorization": f"Bearer {token_ilir_barat}"})
+>       assert r.status_code == 200 and r.json()["results"][0]["status"] == "forbidden"
+E       assert (422 == 200)
+E        +  where 422 = <Response [422 Unprocessable Entity]>.status_code
+
+tests/test_security.py:47: AssertionError
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/starlette/testclient.py:40
+  /usr/local/lib/python3.12/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_security.py::test_tanpa_token_401 - AssertionError: assert ...
+FAILED tests/test_security.py::test_wilayah_lain_403 - assert 404 == 403
+FAILED tests/test_security.py::test_wilayah_sendiri_200 - assert 404 == 200
+FAILED tests/test_security.py::test_alg_none_ditolak - AssertionError: assert...
+FAILED tests/test_security.py::test_audiens_salah_ditolak - AssertionError: a...
+FAILED tests/test_security.py::test_token_kedaluwarsa_ditolak - AssertionErro...
+FAILED tests/test_security.py::test_push_wilayah_lain_ditolak - assert (422 =...
+7 failed, 1 warning in 0.83s
