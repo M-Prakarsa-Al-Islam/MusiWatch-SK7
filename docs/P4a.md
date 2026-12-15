@@ -1,13 +1,13 @@
 # Lembar Kerja Praktik 4a - Keamanan: JWT, Otorisasi Objek, TLS, dan Secret
 
-| | |
-|---|---|
-| Nama | Dzaky Almer Antoriq |
-| NIM | 09011282328103 |
-| Mata kuliah | FSK4110 Komputasi Bergerak dan Awan (Mg 10) |
-| Butir rubrik | P4.1 Kontrol keamanan |
-| Repositori / branch | MusiWatch-SK7 / `p4a-security` (tag `p4a-final`) |
-| Pengerjaan | Individu (Dzaky Almer Antoriq) |
+Nama/NIM:
+- M. Prakarsa Al Islam (09011282328043)
+- Aulia Putri Raffliana (09011182328004)
+- Aisyah Putri Ramadhani Rafael (09011182328013)
+- Dzakiy Erlang Hersiando (09011282328028)
+- Dzaky Almer Antoriq (09011282328103)
+
+Tag Git: p4a-final
 
 Titik awal: tag `p3-final`. Riwayat commit P4a:
 
@@ -43,20 +43,20 @@ Komponen: `POST /v1/sync/push`, `GET /v1/sync/pull`, `GET /v1/stations/{id}/meas
 | token kedaluwarsa ditolak | gagal (200) | lulus |
 | push ke wilayah lain -> `forbidden` | gagal (422) | lulus |
 
-Ringkasan: sebelum `7 failed`, sesudah `7 passed`. Bukti lengkap: `docs/p4a_before.txt` dan `docs/p4a_after.txt`.
+Ringkasan: sebelum `7 failed`, sesudah `7 passed`. Bukti lengkap: `docs/evidence/p4a_before.txt` dan `docs/evidence/p4a_after.txt`.
 
 ## 3. Bukti TLS
 
-`docs/p4a_bukti.txt` (dihasilkan `scripts/p4a_bukti.sh`):
+`docs/evidence/p4a_bukti.txt` (dihasilkan `scripts/evidence/p4a_bukti.sh`):
 
 - Handshake `TLSv1.3 / TLS_AES_128_GCM_SHA256`, HTTP/2, sertifikat mkcert untuk `localhost`, `127.0.0.1`, `10.0.2.2`.
 - `curl http://localhost:8000` dari host gagal: port 8000 tidak dipublikasikan, API hanya dijangkau lewat Caddy di `:8443`.
 - Tanpa token: 401. Token `petugas.ib` ke S-001: 200. Ke S-002 (wilayah lain): 403. `/metrics` lewat Caddy: 404.
-- `docs/p4a_sync.txt`: protokol sync (`created`, `duplicate`, `updated`, `conflict`, `updated` tombstone) tetap berjalan melalui HTTPS dengan token.
+- `docs/evidence/p4a_sync.txt`: protokol sync (`created`, `duplicate`, `updated`, `conflict`, `updated` tombstone) tetap berjalan melalui HTTPS dengan token.
 
 ## 4. Bukti secret
 
-- `deploy/secrets/` (kunci JWT), `deploy/certs/` (TLS), dan `deploy/.env` ada di `.gitignore`; `git log --all -- deploy/secrets deploy/certs` kosong (bagian 7 di `docs/p4a_bukti.txt`).
+- `deploy/secrets/` (kunci JWT), `deploy/certs/` (TLS), dan `deploy/.env` ada di `.gitignore`; `git log --all -- deploy/secrets deploy/certs` kosong (bagian 7 di `docs/evidence/p4a_bukti.txt`).
 - Kunci JWT dibuat lokal oleh `scripts/gen_keys.sh`, di-mount ke kontainer API sebagai volume baca-saja `./secrets:/run/secrets/jwt:ro`, path-nya lewat `JWT_PRIVATE_KEY_FILE` dan `JWT_PUBLIC_KEY_FILE`. `chmod 644` hanya untuk lab (UID `appuser` di kontainer berbeda); di produksi kunci diberikan lewat secret manager.
 - Kata sandi database ada di `deploy/.env` (tidak di-commit); kata sandi pengguna disimpan sebagai hash bcrypt (`pgcrypto`), dan login memberi pesan galat yang sama untuk username atau kata sandi salah.
 
@@ -78,8 +78,8 @@ Risiko yang masih tersisa: (1) `/v1/auth/login` menerima username dan kata sandi
 
 Verifikasi sisi server:
 
-- `docs/p4a_android_pull.txt`: data dari aplikasi tersimpan dengan `officer_id` = `u-ib-1`; tidak ada data S-002.
-- `docs/p4a_officer_spoof.txt`: `officer_id` palsu (`u-adm-1`) pada body `push` diabaikan; server mencatat `u-ib-1` dari klaim token.
+- `docs/evidence/p4a_android_pull.txt`: data dari aplikasi tersimpan dengan `officer_id` = `u-ib-1`; tidak ada data S-002.
+- `docs/evidence/p4a_officer_spoof.txt`: `officer_id` palsu (`u-adm-1`) pada body `push` diabaikan; server mencatat `u-ib-1` dari klaim token.
 
 ## 7. Temuan tambahan di luar modul
 
