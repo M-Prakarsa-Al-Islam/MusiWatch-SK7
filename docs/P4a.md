@@ -47,7 +47,7 @@ Ringkasan: sebelum `7 failed`, sesudah `7 passed`. Bukti lengkap: `docs/evidence
 
 ## 3. Bukti TLS
 
-`docs/evidence/p4a_bukti.txt` (dihasilkan `scripts/evidence/p4a_bukti.sh`):
+`docs/evidence/p4a_bukti.txt` (dihasilkan `scripts/p4a_bukti.sh`):
 
 - Handshake `TLSv1.3 / TLS_AES_128_GCM_SHA256`, HTTP/2, sertifikat mkcert untuk `localhost`, `127.0.0.1`, `10.0.2.2`.
 - `curl http://localhost:8000` dari host gagal: port 8000 tidak dipublikasikan, API hanya dijangkau lewat Caddy di `:8443`.
@@ -92,5 +92,5 @@ Verifikasi sisi server:
 
 - Kode P1 sampai P3 berasal dari repositori kelompok `M-Prakarsa-Al-Islam/MusiWatch-SK7`; P4a dikerjakan di atasnya (branch `p4a-security`).
 - Kode dan konfigurasi dasar mengikuti Modul Praktikum FSK4110 Revisi 2 (Praktik 4a).
-- Bantuan AI generatif (Claude, Anthropic) dipakai untuk menyusun kode (tes keamanan, `auth.py`, `sync.py`, `measurements.py`, klien Android `TokenStore`/`AuthInterceptor`/layar login), konfigurasi Caddy dan Compose, panduan pengerjaan, dan draf lembar kerja ini. Semua hasil dijalankan dan diuji sendiri; bukti ada di folder `docs/`.
+- Bantuan AI generatif (Claude, Anthropic) dipakai untuk menyusun kode (tes keamanan, `auth.py`, `sync.py`, `measurements.py`, klien Android `TokenStore`/`AuthInterceptor`/layar login), konfigurasi Caddy dan Compose, panduan pengerjaan, dan draf lembar kerja ini. Semua hasil dijalankan dan diuji sendiri; bukti ada di folder `docs/evidence/` dan `docs/img/`.
 - Pustaka: PyJWT, bcrypt, FastAPI, psycopg, pytest, OkHttp, Room, WorkManager; mkcert untuk sertifikat lokal; Caddy sebagai reverse proxy TLS.
