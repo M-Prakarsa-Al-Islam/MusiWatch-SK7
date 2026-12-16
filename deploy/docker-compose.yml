@@ -1,3 +1,4 @@
+
 services:
   db:
     image: postgres:16-alpine
@@ -10,7 +11,8 @@ services:
       - "127.0.0.1:5432:5432"
     volumes:
       - dbdata:/var/lib/postgresql/data
-      - ../api/db:/docker-entrypoint-initdb.d:ro
+      - ../api/db/001_init.sql:/docker-entrypoint-initdb.d/001_init.sql:ro
+      - ../api/db/002_users.sql:/docker-entrypoint-initdb.d/002_users.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U musiwatch -d musiwatch"]
       interval: 5s
@@ -25,6 +27,7 @@ services:
       DATABASE_URL: postgresql://musiwatch:${DB_PASSWORD}@db:5432/musiwatch
       JWT_PRIVATE_KEY_FILE: /run/secrets/jwt/jwt_private.pem
       JWT_PUBLIC_KEY_FILE: /run/secrets/jwt/jwt_public.pem
+      SUMMARY_MODE: ${SUMMARY_MODE:-n1}
     expose:
       - "8000"
     volumes:
@@ -48,6 +51,22 @@ services:
       - ./certs:/certs:ro
     depends_on:
       - api
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    restart: unless-stopped
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "127.0.0.1:9090:9090"
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    restart: unless-stopped
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+    ports:
+      - "127.0.0.1:3000:3000"
 
 volumes:
   dbdata:
