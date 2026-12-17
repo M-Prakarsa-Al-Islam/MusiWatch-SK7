@@ -3,6 +3,7 @@ import hashlib
 import json
 import random
 import time
+from .observability import setup as setup_observability
 from datetime import datetime, timezone
 
 from fastapi import Depends, FastAPI, Request, Response
@@ -75,3 +76,5 @@ def ready(response: Response):
 app.include_router(auth_router)
 app.include_router(sync_router)
 app.include_router(measurements_router)
+
+setup_observability(app)
