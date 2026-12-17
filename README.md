@@ -15,6 +15,96 @@ berubah antarpraktik: `diff -ru p3-sync p4a-security`.
 
 Setiap folder memuat `docs/Pn.md` (lembar kerja kosong sesuai pertanyaan modul).
 
+
+## Menjalankan MusiWatch dari nol
+
+Bagian ini untuk orang yang baru meng-clone repositori ini. Perintah ditulis untuk bash (Linux, macOS, atau WSL2 di Windows) dan dijalankan dari akar repositori. Pengujian di bawah ini memakai sistem API + PostgreSQL + Caddy (TLS) lewat Docker Compose.
+
+### Prasyarat
+
+| Alat | Cek dengan | Hasil yang benar |
+| --- | --- | --- |
+| Git | `git --version` | versi 2.40 atau lebih baru |
+| Docker dengan Compose v2 | `docker compose version` | `Docker Compose version v2...` |
+| openssl | `openssl version` | versi apa pun yang tampil |
+| mkcert | `mkcert -version` | versi 1.4 atau lebih baru |
+
+Untuk latihan rollback (opsional) dibutuhkan juga `kind` v0.31 atau lebih baru dan `kubectl`. Di Windows, jalankan semua perintah di terminal WSL2 (bukan PowerShell), dengan Docker Desktop yang integrasi WSL-nya aktif.
+
+### Langkah 1 - Ambil kode dan buat konfigurasi
+
+```bash
+git clone https://github.com/M-Prakarsa-Al-Islam/MusiWatch-SK7.git
+cd MusiWatch-SK7
+cp deploy/.env.example deploy/.env
+```
+
+Buka `deploy/.env` dan ganti nilai `DB_PASSWORD` dengan kata sandi acak, misalnya hasil `openssl rand -hex 16`. File `.env` tidak boleh di-commit (sudah ada di `.gitignore`).
+
+### Langkah 2 - Buat kunci JWT dan sertifikat TLS lokal
+
+```bash
+scripts/gen_keys.sh
+scripts/gen_certs.sh
+```
+
+Hasil yang benar: `gen_keys.sh` mencetak `OK: deploy/secrets diabaikan Git`, dan `gen_certs.sh` membuat `deploy/certs/api.pem` dan `api-key.pem`. Kunci dan sertifikat ini hanya untuk lab dan tidak boleh di-commit. Jika perintah ditolak dengan `Permission denied`, jalankan `chmod +x scripts/*.sh` lalu ulangi.
+
+### Langkah 3 - Jalankan sistem
+
+```bash
+docker compose -f deploy/docker-compose.yml up -d --build
+docker compose -f deploy/docker-compose.yml ps
+```
+
+Hasil yang benar: service `db` berstatus `healthy`, dan `api`, `caddy`, `prometheus`, `grafana` berstatus `running`/`Up`. Build pertama memakan beberapa menit.
+
+### Langkah 4 - Muat tabel pengguna
+
+```bash
+scripts/apply_users.sh
+```
+
+Hasil yang benar: keluaran `CREATE EXTENSION`/`CREATE TABLE`/`INSERT 0 3` (atau `INSERT 0 0` bila pengguna sudah ada). Skrip ini aman dijalankan berulang.
+
+### Langkah 5 - Cek bahwa sistem hidup
+
+```bash
+curl --cacert "$(mkcert -CAROOT)/rootCA.pem" https://localhost:8443/health/ready
+curl -s -o /dev/null -w '%{http_code}\n' --cacert "$(mkcert -CAROOT)/rootCA.pem" https://localhost:8443/v1/stations
+scripts/login.sh
+```
+
+Hasil yang benar, berurutan: `{"status":"ready"}`, lalu `401` (tanpa token API menolak), lalu sebuah token panjang yang diawali `eyJ`. Akun lab: `petugas.ib` / `musiwatch-lab-1` (khusus lab).
+
+### Langkah 6 - Jalankan pengujian
+
+```bash
+scripts/run_tests.sh
+```
+
+Hasil yang benar: baris terakhir `7 passed`. Pengujian membutuhkan database dari Langkah 3 yang masih berjalan.
+
+### Langkah 7 - Latihan rollback di Kubernetes lokal (opsional)
+
+```bash
+./scripts/rollback_demo.sh 2>&1 | tee ~/rollback.log
+kind delete cluster --name musiwatch-rb
+```
+
+Skrip membuat cluster `musiwatch-rb`, men-deploy versi baik (v0.5.0) lalu versi rusak (v0.5.1), dan menjalankan `rollout undo`. Hasil yang benar: ada baris `>>> Pulih dalam N detik` dan tabel `REVISION`. Jika skrip gagal setelah cluster terbentuk, jalankan `kind delete cluster --name musiwatch-rb` sebelum mengulang.
+
+### Membersihkan
+
+```bash
+docker compose -f deploy/docker-compose.yml down        # hentikan, data database tetap
+docker compose -f deploy/docker-compose.yml down -v     # hentikan DAN hapus data database
+```
+
+### CI/CD
+
+Pipeline ada di `.github/workflows/ci-cd.yml` (test, build + pindai Grype + SBOM, staging di kind). Langkah rilis, kriteria lulus staging, dan rollback ada di `docs/RELEASING.md`, riwayat perubahan di `CHANGELOG.md`, dan lembar kerja di `docs/P5.md`.
+
 ## Penanda di dalam file
 
 - `Sumber: Modul Praktikum Pn, Langkah m (verbatim)`: sama dengan teks modul.
