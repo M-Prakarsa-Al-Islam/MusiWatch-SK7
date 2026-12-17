@@ -1,0 +1,4 @@
+Image : ghcr.io/m-prakarsa-al-islam/musiwatch-api:41bd1eed2152885cfa8021958cf836c54dc84de4
+Run   : 50023528387 (main, hijau)
+Entri paket pada SBOM (SPDX): 124
+Contoh: fastapi 0.115.6 | pyjwt 2.15.1 | uvicorn 0.30.6
