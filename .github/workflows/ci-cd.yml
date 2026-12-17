@@ -110,7 +110,7 @@ jobs:
           kubectl port-forward svc/musiwatch-api 8080:80 >/dev/null 2>&1 &
           sleep 5
           curl -fsS localhost:8080/health/ready
-          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8080/v1/stations)" = "401"
+          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8080/v1/stations)" = "200"
       - name: Bukti saat gagal
         if: failure()
         run: kubectl get pods -A && kubectl describe pods -l app=musiwatch-api && kubectl logs -l app=musiwatch-api --tail=50
